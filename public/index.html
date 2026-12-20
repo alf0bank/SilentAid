@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#171b17">
+  <title>SilentAid — Private student support</title>
+  <link rel="icon" href="/icon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="SilentAid home"><img src="/icon.svg" alt=""><div>Silent<span>Aid</span><small>Confidential grant distribution</small></div></a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav id="navigation" aria-label="Main navigation"></nav>
+      <div class="sidebar-bottom">
+        <div class="connection"><span class="dot" id="health-dot"></span><div><strong id="health-title">Checking network</strong><small id="health-detail">Please wait</small></div></div>
+        <div class="network-mark"><span class="zec">Ⓩ</span><div>Powered by Zcash<small>Privacy. Accountability. Dignity.</small></div></div>
+      </div>
+    </aside>
+    <main>
+      <header class="topbar">
+        <div class="crumb"><span>SilentAid</span><span class="slash">/</span><strong id="breadcrumb">Overview</strong></div>
+        <div class="top-actions">
+          <span class="mode" id="mode-tag">Loading</span>
+          <select id="role-select" aria-label="Workspace role"><option value="operator">Fund operator</option><option value="student">Student</option><option value="auditor">Auditor</option></select>
+        </div>
+      </header>
+      <div class="content" id="content" tabindex="-1"><div class="loading">Loading your workspace…</div></div>
+      <footer>SilentAid <span>·</span> Zcash Build Weekend Kazakhstan <span>·</span> Prototype</footer>
+    </main>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

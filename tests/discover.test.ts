@@ -1,0 +1,12 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {discoverCandidate} from "../src/zcash.ts";
+const expected={address:"recipient",memo:"SA1:match",amount_zat:5000000};
+const t={txid:"ab".repeat(32),address:"recipient",category:"send",memoStr:"SA1:match",amount:-0.05};
+test("discover exact recipient and memo",()=>assert.equal(discoverCandidate([t],expected),t.txid));
+test("hex memo supported",()=>assert.equal(discoverCandidate([{...t,memoStr:undefined,memo:Buffer.from(expected.memo).toString("hex")+"0000"}],expected),t.txid));
+test("wrong address/memo, incoming and abandoned entries rejected",()=>{for(const patch of [{address:"other"},{memoStr:"other"},{category:"receive"},{abandoned:true},{txid:"fake"}])assert.throws(()=>discoverCandidate([{...t,...patch}],expected),/No matching/);});
+test("duplicate matching transaction IDs are deduplicated",()=>assert.equal(discoverCandidate([t,t],expected),t.txid));
+test("multiple matching payments fail closed",()=>assert.throws(()=>discoverCandidate([t,{...t,txid:"cd".repeat(32)}],expected),/Multiple/));
+test("wrong amount is not used as evidence; candidate must undergo full verification",()=>assert.equal(discoverCandidate([{...t,amount:-0.5}],expected),t.txid));
+test("bad history response fails closed",()=>{assert.throws(()=>discoverCandidate(null,expected));assert.throws(()=>discoverCandidate(Array(201).fill(t),expected));});

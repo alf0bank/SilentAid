@@ -1,0 +1,15 @@
+.env
+data/
+*.sqlite
+*.sqlite-*
+node_modules/
+.DS_Store
+*.log
+__pycache__/
+*.pyc
+
+verifier/sa-verify
+
+preview/dist/
+
+preview/SilentAid_Demo.html
